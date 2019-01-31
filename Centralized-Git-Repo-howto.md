@@ -1,18 +1,29 @@
 Create new centralized repo
 ---------------------------
+useradd git
+su - git
+
+mkdir .ssh && chmod 700 .ssh
+
+cat >> .ssh/authorized_keys
+Our public keys here
+
+Control+D out when done
+chmod 600 .ssh/authorized_keys
+
 useradd -s /usr/bin/git-shell git
 mkdir -p /srv/git
 chown -R git.git /srv/git
 #ensure this ownership is done.
-usermod -G git kaloong
 
 cd /srv/git
+usermod -G git kaloong
 
+git init --bare --share=group xxx.git
+chown -R git.git /srv/git/xxx.git
 
-git init --bare --share=group mizuho.git
-chown -R git.git /srv/git/mizuho.git
+#Once the ownership of repo is set, the repo is now ready to be cloned to your client machine.
 
-#Once the ownership of repo is set, the repo is now ready for cloning. 
 
 
 Add new stuff to git
